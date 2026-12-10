@@ -190,7 +190,8 @@ _data = {
 }
 
 [node name="Card" type="Node2D" unique_id=458349729]
-position = Vector2(150, 890)
+position = Vector2(140, 955)
+scale = Vector2(0.8, 0.8)
 script = ExtResource("1_rjlel")
 
 [node name="Control" type="Control" parent="." unique_id=1517437908]

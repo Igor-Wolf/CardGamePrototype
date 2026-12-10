@@ -5,11 +5,13 @@ class_name Deck extends Node2D
 @onready var _deck = %Deck
 
 
-var player_deck = ["Knight", "Archer", "Knight", "Demon", "Soldier"]
+var player_deck = ["Knight", "Archer", "Knight", "Demon", "Soldier", "Soldier", "Soldier"]
 var card_database_reference
+var drawn_card_this_turn = false
 
 const CARD_SCENE_PATH = "res://Scenes/card.tscn"
 const CARD_DRAW_SPEED = 0.2
+const STARTING_HAND_SIZE = 5
 
 
 
@@ -19,9 +21,19 @@ func _ready():
 	_deck.get_node("RichTextLabel").set_deferred("text", str(player_deck.size()))
 	
 	card_database_reference = preload("res://card_database.gd")
+	
+	for i in range(STARTING_HAND_SIZE):
+		draw_card()
+		drawn_card_this_turn = false
+	drawn_card_this_turn = true
+
+
 
 
 func draw_card():
+	if drawn_card_this_turn:
+		return
+	drawn_card_this_turn = true
 	var card_drawn_name = player_deck[0]
 	player_deck.erase(card_drawn_name)
 	_deck.get_node("RichTextLabel").set_deferred("text", str(player_deck.size()))
@@ -34,13 +46,13 @@ func draw_card():
 	
 	
 	var card_scene = preload(CARD_SCENE_PATH)
-	var new_card = card_scene.instantiate()
-	var card_image_path = "res://Assets/CardImages/" + card_drawn_name + ".jpeg"
+	var new_card : Card= card_scene.instantiate()
+	var card_image_path = "res://Assets/CardImages/" +card_drawn_name+ ".jpeg"
 
 	new_card.get_node("Control/TextureRect").texture = load(card_image_path)
 	new_card.get_node("Attack").text = str(card_database_reference.CARDS[card_drawn_name][0])
 	new_card.get_node("Health").text = str(card_database_reference.CARDS[card_drawn_name][1])
-
+	new_card.card_type = card_database_reference.CARDS[card_drawn_name][2]
 	_cardManager.add_child(new_card)
 	new_card.name = "Card"
 	_player_hand.add_card_to_hand(new_card, CARD_DRAW_SPEED)

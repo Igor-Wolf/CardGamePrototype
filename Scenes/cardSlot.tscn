@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://gxe8qsfuwuv7"]
 
-[ext_resource type="Script" uid="uid://ie3a1l8d4oe7" path="res://card_slot.gd" id="1_4kaac"]
+[ext_resource type="Script" uid="uid://ie3a1l8d4oe7" path="res://monster_card_slot.gd" id="1_4kaac"]
 [ext_resource type="Texture2D" uid="uid://c1ec6wlm456l3" path="res://Assets/CardSlot.png" id="1_kf1f5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1iice"]

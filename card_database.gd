@@ -1,11 +1,11 @@
 
 
-const CARDS ={# Attack, Health
+const CARDS ={# Attack, Health, Card Type
 	
-	"Knight" : [2, 3],
-	"Archer" : [1,1],
-	"Demon" : [4,3],
-	"Soldier": [1,2]
+	"Knight" : [2, 3, "Monster"],
+	"Archer" : [1,1, "Monster"],
+	"Demon" : [4,3, "Monster"],
+	"Soldier": [1,2, "Monster"]
 	
 	
 }

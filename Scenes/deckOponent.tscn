@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ba7gnfapbkhhh"]
+
+[ext_resource type="Texture2D" uid="uid://ubtmrmwcpwv5" path="res://Assets/Card_Game_Frames/01_HandPainted_Fantasy/handpainted_card_back_infernal.png" id="2_nlncs"]
+
+[node name="Deck" type="Node2D" unique_id=729312250]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1393896101]
+z_index = -2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_nlncs")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1270524317]
+modulate = Color(0.0006854458, 0.0007117827, 0.0005921207, 1)
+z_index = 2
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -9.0
+offset_top = 54.0
+offset_right = 31.0
+offset_bottom = 94.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+text = "0"

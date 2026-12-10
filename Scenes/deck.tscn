@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://ba7gnfapbkhhh"]
+[gd_scene format=3 uid="uid://be1ykowknft4e"]
 
 [ext_resource type="Script" uid="uid://c5o7vwsss16eo" path="res://deck.gd" id="1_io7pv"]
 [ext_resource type="Texture2D" uid="uid://ubtmrmwcpwv5" path="res://Assets/Card_Game_Frames/01_HandPainted_Fantasy/handpainted_card_back_infernal.png" id="2_nlncs"]
