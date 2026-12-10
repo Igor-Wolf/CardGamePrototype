@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ba7gnfapbkhhh"]
+
+[ext_resource type="Script" uid="uid://c5o7vwsss16eo" path="res://deck.gd" id="1_io7pv"]
+[ext_resource type="Texture2D" uid="uid://ubtmrmwcpwv5" path="res://Assets/Card_Game_Frames/01_HandPainted_Fantasy/handpainted_card_back_infernal.png" id="2_nlncs"]
+[ext_resource type="PackedScene" uid="uid://bb1gplyd7eldk" path="res://Scenes/cardDatabase.tscn" id="3_nlncs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1iice"]
+size = Vector2(176, 256)
+
+[node name="Deck" type="Node2D" unique_id=729312250]
+script = ExtResource("1_io7pv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1393896101]
+z_index = -2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_nlncs")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1469977850]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1794463972]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_1iice")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1270524317]
+modulate = Color(0.0006854458, 0.0007117827, 0.0005921207, 1)
+z_index = 2
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -9.0
+offset_top = 54.0
+offset_right = 31.0
+offset_bottom = 94.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+text = "0"
+
+[node name="CardDatabase" parent="." unique_id=1380686477 instance=ExtResource("3_nlncs")]
+unique_name_in_owner = true

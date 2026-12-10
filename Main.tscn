@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dhy56yui58lwn"]
+
+[ext_resource type="Script" uid="uid://djj8yjevqsgfr" path="res://card_manager.gd" id="1_uu6xs"]
+[ext_resource type="Script" uid="uid://bc2qhik4lnihy" path="res://player_hand.gd" id="3_cm0pq"]
+[ext_resource type="PackedScene" uid="uid://gxe8qsfuwuv7" path="res://Scenes/cardSlot.tscn" id="3_r0du0"]
+[ext_resource type="PackedScene" uid="uid://ba7gnfapbkhhh" path="res://Scenes/deck.tscn" id="4_fos0i"]
+[ext_resource type="Script" uid="uid://d1vdt7t25h1l5" path="res://input_manager.gd" id="6_3dxm6"]
+
+[sub_resource type="GDScript" id="GDScript_lgr22"]
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	pass
+"
+
+[node name="Main" type="Node2D" unique_id=1624846466]
+script = SubResource("GDScript_lgr22")
+
+[node name="cardManager" type="Node2D" parent="." unique_id=756423263]
+unique_name_in_owner = true
+script = ExtResource("1_uu6xs")
+
+[node name="CardSlot" parent="cardManager" unique_id=1644615008 instance=ExtResource("3_r0du0")]
+position = Vector2(737, 376)
+
+[node name="PlayerHand" type="Node2D" parent="." unique_id=675589001]
+unique_name_in_owner = true
+script = ExtResource("3_cm0pq")
+
+[node name="Deck" parent="." unique_id=729312250 instance=ExtResource("4_fos0i")]
+unique_name_in_owner = true
+position = Vector2(150, 890)
+
+[node name="InputManager" type="Node2D" parent="." unique_id=563131320]
+unique_name_in_owner = true
+script = ExtResource("6_3dxm6")

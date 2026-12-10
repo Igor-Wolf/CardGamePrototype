@@ -1,0 +1,17 @@
+ASSET PACK LICENSE (Standard Commercial Game Asset License)
+
+You ARE allowed to:
+- Use these card frames and card backs in unlimited personal and commercial
+  projects (video games, apps, tabletop and print-and-play games, Tabletop
+  Simulator mods, videos).
+- Modify, recolor, crop, resize and combine the images to fit your game.
+- Add your own artwork, text and icons to make finished cards.
+- Distribute the frames as part of your finished game, app or printed game.
+
+You are NOT allowed to:
+- Resell, repackage, or redistribute the raw image or PSD files (or modified
+  versions of them) as a standalone asset pack, template pack, or on another
+  asset marketplace.
+- Claim authorship of the original asset pack.
+
+Attribution is appreciated but not required.

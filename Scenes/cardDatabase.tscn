@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bb1gplyd7eldk"]
+
+[ext_resource type="Script" uid="uid://c7iyi2utavfv3" path="res://card_database.gd" id="1_h0cex"]
+
+[node name="CardDatabase" type="Node" unique_id=1380686477]
+script = ExtResource("1_h0cex")
