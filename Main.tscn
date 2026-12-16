@@ -3,11 +3,14 @@
 [ext_resource type="Script" uid="uid://djj8yjevqsgfr" path="res://card_manager.gd" id="1_uu6xs"]
 [ext_resource type="Script" uid="uid://bc2qhik4lnihy" path="res://player_hand.gd" id="3_cm0pq"]
 [ext_resource type="PackedScene" uid="uid://gxe8qsfuwuv7" path="res://Scenes/cardSlot.tscn" id="3_r0du0"]
+[ext_resource type="Script" uid="uid://cfjulakt6hl31" path="res://opponent_hand.gd" id="4_20pc6"]
 [ext_resource type="PackedScene" uid="uid://be1ykowknft4e" path="res://Scenes/deck.tscn" id="4_fos0i"]
 [ext_resource type="Script" uid="uid://d1vdt7t25h1l5" path="res://input_manager.gd" id="6_3dxm6"]
 [ext_resource type="PackedScene" uid="uid://ba7gnfapbkhhh" path="res://Scenes/deckOponent.tscn" id="6_lgr22"]
 [ext_resource type="Script" uid="uid://cn22ye6yn0uny" path="res://magic_card_slot.gd" id="6_trn2v"]
 [ext_resource type="PackedScene" uid="uid://ch16jeng0m7r0" path="res://Scenes/enemyCardSlot.tscn" id="7_trn2v"]
+[ext_resource type="Script" uid="uid://cj8fj1gybewfu" path="res://battle_manager.gd" id="9_03owx"]
+[ext_resource type="Script" uid="uid://cvgx8x068aft5" path="res://opponent_deck.gd" id="10_5vvyt"]
 
 [sub_resource type="GDScript" id="GDScript_lgr22"]
 script/source = "extends Node2D
@@ -38,6 +41,10 @@ script = ExtResource("1_uu6xs")
 [node name="PlayerHand" type="Node2D" parent="." unique_id=675589001]
 unique_name_in_owner = true
 script = ExtResource("3_cm0pq")
+
+[node name="EnemyHand" type="Node2D" parent="." unique_id=701750599]
+unique_name_in_owner = true
+script = ExtResource("4_20pc6")
 
 [node name="InputManager" type="Node2D" parent="." unique_id=563131320]
 unique_name_in_owner = true
@@ -90,51 +97,61 @@ scale = Vector2(0.6, 0.6)
 position = Vector2(640, 570)
 scale = Vector2(0.6, 0.6)
 
-[node name="CardSlot11" parent="CardSlots" unique_id=2076343479 instance=ExtResource("7_trn2v")]
+[node name="EnemyCardSlot1" parent="CardSlots" unique_id=2076343479 instance=ExtResource("7_trn2v")]
+unique_name_in_owner = true
 position = Vector2(960, 360)
 scale = Vector2(0.6, 0.6)
 
-[node name="CardSlot14" parent="CardSlots" unique_id=428385019 instance=ExtResource("7_trn2v")]
+[node name="EnemyCardSlot2" parent="CardSlots" unique_id=428385019 instance=ExtResource("7_trn2v")]
+unique_name_in_owner = true
 position = Vector2(1120, 360)
 scale = Vector2(0.6, 0.6)
 
-[node name="CardSlot15" parent="CardSlots" unique_id=476568098 instance=ExtResource("7_trn2v")]
+[node name="EnemyCardSlot3" parent="CardSlots" unique_id=476568098 instance=ExtResource("7_trn2v")]
+unique_name_in_owner = true
 position = Vector2(1280, 360)
 scale = Vector2(0.6, 0.6)
 
-[node name="CardSlot12" parent="CardSlots" unique_id=1415157317 instance=ExtResource("7_trn2v")]
+[node name="EnemyCardSlot4" parent="CardSlots" unique_id=1415157317 instance=ExtResource("7_trn2v")]
+unique_name_in_owner = true
 position = Vector2(800, 360)
 scale = Vector2(0.6, 0.6)
 
-[node name="CardSlot13" parent="CardSlots" unique_id=710068965 instance=ExtResource("7_trn2v")]
+[node name="EnemyCardSlot5" parent="CardSlots" unique_id=710068965 instance=ExtResource("7_trn2v")]
+unique_name_in_owner = true
 position = Vector2(640, 360)
 scale = Vector2(0.6, 0.6)
 
-[node name="CardSlot16" parent="CardSlots" unique_id=1364304610 instance=ExtResource("7_trn2v")]
+[node name="EnemyCardSlot6" parent="CardSlots" unique_id=1364304610 instance=ExtResource("7_trn2v")]
+unique_name_in_owner = true
 light_mask = 4
 visibility_layer = 4
 position = Vector2(960, 180)
 scale = Vector2(0.6, 0.6)
 
-[node name="CardSlot17" parent="CardSlots" unique_id=2085855776 instance=ExtResource("7_trn2v")]
+[node name="EnemyCardSlot7" parent="CardSlots" unique_id=2085855776 instance=ExtResource("7_trn2v")]
+unique_name_in_owner = true
 light_mask = 4
 visibility_layer = 4
 position = Vector2(1120, 180)
 scale = Vector2(0.6, 0.6)
 
-[node name="CardSlot18" parent="CardSlots" unique_id=1933839289 instance=ExtResource("7_trn2v")]
+[node name="EnemyCardSlot8" parent="CardSlots" unique_id=1933839289 instance=ExtResource("7_trn2v")]
+unique_name_in_owner = true
 light_mask = 4
 visibility_layer = 4
 position = Vector2(1280, 180)
 scale = Vector2(0.6, 0.6)
 
-[node name="CardSlot19" parent="CardSlots" unique_id=1728149871 instance=ExtResource("7_trn2v")]
+[node name="EnemyCardSlot9" parent="CardSlots" unique_id=1728149871 instance=ExtResource("7_trn2v")]
+unique_name_in_owner = true
 light_mask = 4
 visibility_layer = 4
 position = Vector2(800, 180)
 scale = Vector2(0.6, 0.6)
 
-[node name="CardSlot20" parent="CardSlots" unique_id=1420923527 instance=ExtResource("7_trn2v")]
+[node name="EnemyCardSlot10" parent="CardSlots" unique_id=1420923527 instance=ExtResource("7_trn2v")]
+unique_name_in_owner = true
 light_mask = 4
 visibility_layer = 4
 position = Vector2(640, 180)
@@ -146,3 +163,20 @@ scale = Vector2(0.6, 0.6)
 unique_name_in_owner = true
 position = Vector2(1780, 125)
 scale = Vector2(0.8, 0.8)
+script = ExtResource("10_5vvyt")
+
+[node name="EndTurnButton" type="Button" parent="." unique_id=1103287385]
+unique_name_in_owner = true
+offset_left = 392.0
+offset_top = 450.0
+offset_right = 470.0
+offset_bottom = 481.0
+text = "End Turn"
+
+[node name="Battlemanager" type="Node" parent="." unique_id=159547778]
+script = ExtResource("9_03owx")
+
+[node name="BattleTimer" type="Timer" parent="." unique_id=46156370]
+unique_name_in_owner = true
+
+[connection signal="pressed" from="EndTurnButton" to="Battlemanager" method="_on_end_turn_button_pressed"]

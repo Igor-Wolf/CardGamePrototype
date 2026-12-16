@@ -4,12 +4,15 @@
 [ext_resource type="Texture2D" uid="uid://cf18lsyi23b1l" path="res://Assets/CardImages/Knight.jpeg" id="2_brehn"]
 [ext_resource type="Texture2D" uid="uid://ubtmrmwcpwv5" path="res://Assets/Card_Game_Frames/01_HandPainted_Fantasy/handpainted_card_back_infernal.png" id="2_eumee"]
 [ext_resource type="Texture2D" uid="uid://dkm72xddy2gos" path="res://Assets/Card_Game_Frames/01_HandPainted_Fantasy/handpainted_common_frame_transparent.png" id="3_eumee"]
+[ext_resource type="Texture2D" uid="uid://cl8rewc1x5yw7" path="res://Assets/Icons/Life.png" id="4_xnv4g"]
+[ext_resource type="Texture2D" uid="uid://eluv3gs6qx5w" path="res://Assets/Icons/Mana.png" id="5_u5wvb"]
+[ext_resource type="Texture2D" uid="uid://c7fcvkk7hy20k" path="res://Assets/Icons/Attack2.png" id="6_mm04k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1iice"]
 size = Vector2(177, 256)
 
 [sub_resource type="Animation" id="Animation_e6po8"]
-length = 0.001
+length = 3.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -225,6 +228,40 @@ z_index = -1
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_eumee")
 
+[node name="CardIndicator" type="Control" parent="CardImage" unique_id=1928818493]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HealthIndicator" type="TextureRect" parent="CardImage/CardIndicator" unique_id=1819498449]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 300.0
+offset_right = 1174.0
+offset_bottom = 1324.0
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_xnv4g")
+
+[node name="HealthIndicator2" type="TextureRect" parent="CardImage/CardIndicator" unique_id=612817377]
+layout_mode = 0
+offset_left = -440.0
+offset_top = 320.0
+offset_right = 584.0
+offset_bottom = 1344.0
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("5_u5wvb")
+
+[node name="AttackIndicator" type="TextureRect" parent="CardImage/CardIndicator" unique_id=94106628]
+layout_mode = 0
+offset_left = 426.84863
+offset_top = -335.0
+offset_right = 1778.2437
+offset_bottom = 689.0
+rotation = 3.1415927
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_mm04k")
+
 [node name="BackCardImage" type="Sprite2D" parent="." unique_id=304920043]
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_eumee")
@@ -238,11 +275,11 @@ shape = SubResource("RectangleShape2D_1iice")
 [node name="Attack" type="RichTextLabel" parent="." unique_id=1688855904]
 unique_name_in_owner = true
 modulate = Color(0, 0, 0, 0)
-offset_left = 13.0
-offset_top = 34.0
-offset_right = 53.0
-offset_bottom = 74.0
-scale = Vector2(2, 2)
+offset_left = -107.5
+offset_top = 81.25
+offset_right = -67.5
+offset_bottom = 121.25
+scale = Vector2(1.5, 1.5)
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -250,11 +287,11 @@ vertical_alignment = 1
 [node name="Health" type="RichTextLabel" parent="." unique_id=363714022]
 unique_name_in_owner = true
 modulate = Color(0, 0, 0, 0)
-offset_left = -92.0
-offset_top = 34.0
-offset_right = -52.0
-offset_bottom = 74.0
-scale = Vector2(2, 2)
+offset_left = 46.250004
+offset_top = 82.499985
+offset_right = 86.25
+offset_bottom = 122.499985
+scale = Vector2(1.5, 1.5)
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1

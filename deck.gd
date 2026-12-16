@@ -58,3 +58,6 @@ func draw_card():
 	_player_hand.add_card_to_hand(new_card, CARD_DRAW_SPEED)
 	new_card.get_node("AnimationPlayer").play("card_flip")
 		
+		
+func reset_drawn() -> void:
+	drawn_card_this_turn = false
