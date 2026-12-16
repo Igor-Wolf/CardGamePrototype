@@ -18,6 +18,7 @@ var card_being_dragged : Card = null
 var is_hovering_on_card = false
 @onready var _player_hand_reference = %PlayerHand
 @onready var _inputManager = %InputManager
+@onready var _battle_manager = %Battlemanager
 
 var card_tweens = {}
 
@@ -64,6 +65,7 @@ func finish_drag():
 					is_hovering_on_card = false
 					card.scale =Vector2( CARD_SMALER_SCALE, CARD_SMALER_SCALE)
 					card.card_slot_card_is_in = card_slot_found
+					_battle_manager.player_cards_on_battlefield.append(card)
 					card_being_dragged = null
 					return
 		

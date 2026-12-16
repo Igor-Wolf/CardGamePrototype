@@ -43,9 +43,10 @@ func draw_card():
 	var card_image_path = "res://Assets/CardImages/" +card_drawn_name+ ".jpeg"
 
 	new_card.get_node("Control/TextureRect").texture = load(card_image_path)
+	new_card.health = card_database_reference.CARDS[card_drawn_name][1]
 	new_card.attack = card_database_reference.CARDS[card_drawn_name][0]
 	new_card.get_node("Attack").text = str(new_card.attack)
-	new_card.get_node("Health").text = str(card_database_reference.CARDS[card_drawn_name][1])
+	new_card.get_node("Health").text = str(new_card.health)
 	new_card.card_type = card_database_reference.CARDS[card_drawn_name][2]
 	_cardManager.add_child(new_card)
 	new_card.name = "Card"

@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://ch16jeng0m7r0" path="res://Scenes/enemyCardSlot.tscn" id="7_trn2v"]
 [ext_resource type="Script" uid="uid://cj8fj1gybewfu" path="res://battle_manager.gd" id="9_03owx"]
 [ext_resource type="Script" uid="uid://cvgx8x068aft5" path="res://opponent_deck.gd" id="10_5vvyt"]
+[ext_resource type="Texture2D" uid="uid://c1ec6wlm456l3" path="res://Assets/CardSlot.png" id="12_5vvyt"]
+[ext_resource type="Texture2D" uid="uid://otqduujfytdr" path="res://Assets/battlefield/forest.jpeg" id="13_c6i3y"]
 
 [sub_resource type="GDScript" id="GDScript_lgr22"]
 script/source = "extends Node2D
@@ -174,9 +176,59 @@ offset_bottom = 481.0
 text = "End Turn"
 
 [node name="Battlemanager" type="Node" parent="." unique_id=159547778]
+unique_name_in_owner = true
 script = ExtResource("9_03owx")
 
 [node name="BattleTimer" type="Timer" parent="." unique_id=46156370]
 unique_name_in_owner = true
+
+[node name="PlayerHealth" type="RichTextLabel" parent="." unique_id=1473432877]
+unique_name_in_owner = true
+offset_left = 130.0
+offset_top = 670.0
+offset_right = 170.0
+offset_bottom = 710.0
+scale = Vector2(2, 2)
+text = "0"
+
+[node name="OpponentHealth" type="RichTextLabel" parent="." unique_id=339493931]
+unique_name_in_owner = true
+offset_left = 130.0
+offset_top = 430.0
+offset_right = 170.0
+offset_bottom = 470.0
+scale = Vector2(2, 2)
+text = "0"
+
+[node name="PlayerDiscard" type="Node2D" parent="." unique_id=1794189861]
+unique_name_in_owner = true
+position = Vector2(1500, 660)
+scale = Vector2(0.6, 0.6)
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerDiscard" unique_id=251325930]
+texture = ExtResource("12_5vvyt")
+
+[node name="OpponentDiscard" type="Node2D" parent="." unique_id=1835416678]
+unique_name_in_owner = true
+position = Vector2(400, 270)
+scale = Vector2(0.6, 0.6)
+
+[node name="Sprite2D" type="Sprite2D" parent="OpponentDiscard" unique_id=438606405]
+texture = ExtResource("12_5vvyt")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=495135748]
+layer = -10
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=813795997]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_right = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+texture = ExtResource("13_c6i3y")
+stretch_mode = 6
 
 [connection signal="pressed" from="EndTurnButton" to="Battlemanager" method="_on_end_turn_button_pressed"]
