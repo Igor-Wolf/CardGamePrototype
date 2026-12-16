@@ -22,6 +22,8 @@ var is_hovering_on_card = false
 
 var card_tweens = {}
 
+var selected_monster
+
 
 func _ready():
 	screen_size = get_viewport_rect().size
@@ -37,6 +39,35 @@ func _process(delta):
 			clamp(mouse_pos.x, 0, screen_size.x),
 			clamp(mouse_pos.y, 0, screen_size.y)
 		)
+
+func card_clicked(card) -> void:
+	if card.card_slot_card_is_in:
+		if _battle_manager.is_opponents_turn == false:
+			if _battle_manager.player_is_attacking == false:
+				
+				if card not in _battle_manager.player_cards_that_attacked_this_turn:
+					if _battle_manager.opponent_cards_on_battlefield.size() == 0:
+						_battle_manager.direct_attack(card, "Player")
+						return
+					else:
+						select_card_for_battle(card)
+	else:
+		# Card in hand
+		start_drag(card)
+
+func select_card_for_battle(card) -> void:
+	if selected_monster:
+		if selected_monster == card:
+			card.position.y += 20
+			selected_monster = null
+		else:
+			selected_monster.position.y += 20
+			selected_monster = card
+			card.position.y -= 20
+	else:
+		
+		selected_monster = card
+		card.position.y -= 20
 
 # DRAG AND DROP
 
@@ -59,12 +90,12 @@ func finish_drag():
 					_player_hand_reference.remove_card_from_hand(card_being_dragged)
 					# Carta colocada em um slot vazio
 					card.position = card_slot_found.position
-					card.get_node("Area2D/CollisionShape2D").disabled = true
 					card_slot_found.card_in_slot = true
 					card.z_index = 1
 					is_hovering_on_card = false
 					card.scale =Vector2( CARD_SMALER_SCALE, CARD_SMALER_SCALE)
 					card.card_slot_card_is_in = card_slot_found
+					card_slot_found.get_node("Area2D/CollisionShape2D").disabled = true
 					_battle_manager.player_cards_on_battlefield.append(card)
 					card_being_dragged = null
 					return
@@ -72,6 +103,14 @@ func finish_drag():
 		_player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
 		card_being_dragged = null
 		highlight_card(card, false)
+		
+		
+func unselect_selected_monster() ->void:
+	if selected_monster:
+		selected_monster.position.y +=	20	
+		selected_monster = null
+		
+		
 # SIGNALS
 
 func connect_card_signals(card):
@@ -85,22 +124,26 @@ func on_left_click_released():
 
 
 func on_hovered_over_card(card):
+	if card.card_slot_card_is_in:
+		return
+	
 	if !is_hovering_on_card and !card_being_dragged:
 		highlight_card(card, true)
 		is_hovering_on_card = true
 
 
 func on_hovered_off_card(card : Card):
-	if !card.card_slot_card_is_in:
-		if !card_being_dragged:
-			highlight_card(card, false)
+	if !card.defeated:
+		if !card.card_slot_card_is_in:
+			if !card_being_dragged:
+				highlight_card(card, false)
 
-			var new_card_hovered = raycast_check_for_card()
+				var new_card_hovered = raycast_check_for_card()
 
-			if new_card_hovered:
-				highlight_card(new_card_hovered, true)
-			else:
-				is_hovering_on_card = false
+				if new_card_hovered:
+					highlight_card(new_card_hovered, true)
+				else:
+					is_hovering_on_card = false
 
 
 # HIGHLIGHT / TWEEN

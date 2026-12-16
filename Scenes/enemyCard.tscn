@@ -189,6 +189,9 @@ _data = {
 &"card_flip": SubResource("Animation_bnspj")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1iice"]
+size = Vector2(177.5, 252.50003)
+
 [node name="Card" type="Node2D" unique_id=458349729]
 position = Vector2(1780, 125)
 scale = Vector2(0.8, 0.8)
@@ -289,3 +292,12 @@ vertical_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=9662711]
 libraries/ = SubResource("AnimationLibrary_xnv4g")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=485817891]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=787910414]
+position = Vector2(0, 1.5258789e-05)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_1iice")

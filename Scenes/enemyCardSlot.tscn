@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://ch16jeng0m7r0"]
 
+[ext_resource type="Script" uid="uid://ie3a1l8d4oe7" path="res://monster_card_slot.gd" id="1_mvk5x"]
 [ext_resource type="Texture2D" uid="uid://c1ec6wlm456l3" path="res://Assets/CardSlot.png" id="2_bblup"]
 
 [node name="CardSlot" type="Node2D" unique_id=1644615008]
+script = ExtResource("1_mvk5x")
 
 [node name="CardSlotImage" type="Sprite2D" parent="." unique_id=1353903254]
 texture = ExtResource("2_bblup")

@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://cj8fj1gybewfu" path="res://battle_manager.gd" id="9_03owx"]
 [ext_resource type="Script" uid="uid://cvgx8x068aft5" path="res://opponent_deck.gd" id="10_5vvyt"]
 [ext_resource type="Texture2D" uid="uid://c1ec6wlm456l3" path="res://Assets/CardSlot.png" id="12_5vvyt"]
-[ext_resource type="Texture2D" uid="uid://otqduujfytdr" path="res://Assets/battlefield/forest.jpeg" id="13_c6i3y"]
+[ext_resource type="Texture2D" uid="uid://4fl7lj2w8lh3" path="res://Assets/battlefield/cenario_floresta_1920x1080.png" id="13_c6i3y"]
 
 [sub_resource type="GDScript" id="GDScript_lgr22"]
 script/source = "extends Node2D

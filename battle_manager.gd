@@ -22,8 +22,11 @@ const BATTLE_POS_OFFSET = 25
 var empty_monster_cards_slots = []
 var opponent_cards_on_battlefield = []
 var player_cards_on_battlefield = []
+var player_cards_that_attacked_this_turn = []
 var player_heath
 var opponent_health
+var is_opponents_turn = false
+var player_is_attacking = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -45,7 +48,10 @@ func _ready():
 
 
 
-func _on_end_turn_button_pressed():
+func _on_end_turn_button_pressed() -> void:
+	is_opponents_turn = true
+	card_manager.unselect_selected_monster()
+	player_cards_that_attacked_this_turn = []
 	opponent_turn()
 
 
@@ -81,6 +87,13 @@ func opponent_turn():
 	end_opponent_turn()
 	
 func attack(attacking_card, defending_card, attacker) -> void:
+	if attacker == "Player":
+		player_is_attacking = true
+		end_turn_button.disabled = false
+		end_turn_button.visible = true
+		card_manager.selected_monster = null
+		player_cards_that_attacked_this_turn.append(attacking_card)
+	
 	attacking_card.z_index = 5
 	var new_pos = Vector2(defending_card.position.x, defending_card.position.y + BATTLE_POS_OFFSET )
 	var tween = get_tree().create_tween()
@@ -114,14 +127,29 @@ func attack(attacking_card, defending_card, attacker) -> void:
 	
 	if card_was_destroyed:
 		await wait(1.0)
+	if attacker == "Player":
+		player_is_attacking = false
+		end_turn_button.disabled = true
+		end_turn_button.visible = false
 	
 	
 func destroy_card(card, card_owner) ->void :
 	var new_pos
 	if card_owner == "Player":
+		card.defeated = true
+		card.get_node("Area2D/CollisionShape2D").disabled = true
+
 		new_pos = player_discard.position
+		if card in player_cards_on_battlefield:
+			player_cards_on_battlefield.erase(card)
+			card.card_slot_card_is_in.get_node("Area2D/CollisionShape2D").disabled = false
+
 	else:
 		new_pos = opponent_discard.position
+		if card in opponent_cards_on_battlefield:
+			opponent_cards_on_battlefield.erase(card)
+	card.card_slot_card_is_in.card_in_slot = false
+	card.card_slot_card_is_in = null
 	var tween = get_tree().create_tween()
 	tween.tween_property(card, "position", new_pos, CARD_MOVE_SPEED)
 	
@@ -131,7 +159,12 @@ func direct_attack(card , attacker) -> void:
 	if attacker == "Opponent":
 		new_pos_y = 1080
 	else:
+		end_turn_button.disabled = true
+		end_turn_button.visible = false
+		player_is_attacking = true
+
 		new_pos_y = 0
+		player_cards_that_attacked_this_turn.append(card)
 		
 	var new_pos = Vector2(card.position.x, new_pos_y)
 	
@@ -155,6 +188,19 @@ func direct_attack(card , attacker) -> void:
 	tween2.tween_property(card, "position", card.card_slot_card_is_in.position, CARD_MOVE_SPEED)
 	card.z_index = 0
 	await wait(1)
+	
+	if attacker == "Player":
+		player_is_attacking = false
+		end_turn_button.disabled = false
+		end_turn_button.visible = true
+	
+func enemy_card_selected(defending_card):
+	var attacking_card = card_manager.selected_monster
+	if attacking_card:
+		if defending_card in opponent_cards_on_battlefield:
+			if player_is_attacking == false:
+				card_manager.selected_monster = null
+				attack(attacking_card,defending_card, "Player")
 	
 	
 func try_play_card_highest_attack() -> void:
@@ -190,6 +236,7 @@ func end_opponent_turn() -> void:
 	#Reset player deck draw
 	player_deck.reset_drawn()
 	card_manager.reset_played_monster()
+	is_opponents_turn = false
 	end_turn_button.disabled = false
 	end_turn_button.visible = true
 	

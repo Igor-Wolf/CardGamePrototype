@@ -6,9 +6,11 @@ signal left_mouse_button_released
 
 const COLLISION_MASK_CARD = 1
 const COLLISION_MASK_DECK = 4
+const COLLISION_MASK_OPPONENT_CARD = 8
 
 @onready var _card_manager_reference = %cardManager
 @onready var deck_reference : Deck = %Deck
+@onready var _battle_manager = %Battlemanager
 
 
 # Called when the node enters the scene tree for the first time.
@@ -34,7 +36,7 @@ func raycast_at_cursor():
 	var parameters = PhysicsPointQueryParameters2D.new()
 	parameters.position = get_global_mouse_position()
 	parameters.collide_with_areas = true
-	parameters.collision_mask = COLLISION_MASK_CARD | COLLISION_MASK_DECK
+	parameters.collision_mask = COLLISION_MASK_CARD | COLLISION_MASK_DECK | COLLISION_MASK_OPPONENT_CARD
 
 	var result = space_state.intersect_point(parameters)
 
@@ -43,11 +45,14 @@ func raycast_at_cursor():
 		var result_collision_mask = collider.collision_layer
 
 		if result_collision_mask & COLLISION_MASK_CARD:
+			
 			var card_found = collider.get_parent()
 			if card_found:
-				_card_manager_reference.start_drag(card_found)
+				_card_manager_reference.card_clicked(card_found)
 
 		elif result_collision_mask & COLLISION_MASK_DECK:
 			deck_reference.draw_card()
+		elif result_collision_mask == COLLISION_MASK_OPPONENT_CARD:
+			_battle_manager.enemy_card_selected(collider.get_parent())
 
 	return null
