@@ -220,6 +220,7 @@ texture = ExtResource("12_5vvyt")
 layer = -10
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=813795997]
+modulate = Color(1, 1, 1, 0.5529412)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

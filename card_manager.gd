@@ -42,15 +42,23 @@ func _process(delta):
 
 func card_clicked(card) -> void:
 	if card.card_slot_card_is_in:
-		if _battle_manager.is_opponents_turn == false:
-			if _battle_manager.player_is_attacking == false:
-				
-				if card not in _battle_manager.player_cards_that_attacked_this_turn:
-					if _battle_manager.opponent_cards_on_battlefield.size() == 0:
-						_battle_manager.direct_attack(card, "Player")
-						return
-					else:
-						select_card_for_battle(card)
+		if _battle_manager.is_opponents_turn:
+			return
+			
+		if _battle_manager.player_is_attacking:
+			return
+			
+		if card in _battle_manager.player_cards_that_attacked_this_turn:
+			return
+			
+		if card.card_type != "Monster":
+			return
+			
+		if _battle_manager.opponent_cards_on_battlefield.size() == 0:
+			_battle_manager.direct_attack(card, "Player")
+			
+		else:
+			select_card_for_battle(card)
 	else:
 		# Card in hand
 		start_drag(card)
@@ -85,23 +93,31 @@ func finish_drag():
 
 		if card_slot_found and not card_slot_found.card_in_slot:
 			if card_being_dragged.card_type == card_slot_found.card_slot_type:
-				if !played_monster_card_this_turn:
-						
-					_player_hand_reference.remove_card_from_hand(card_being_dragged)
-					# Carta colocada em um slot vazio
-					card.position = card_slot_found.position
-					card_slot_found.card_in_slot = true
-					card.z_index = 1
-					is_hovering_on_card = false
-					card.scale =Vector2( CARD_SMALER_SCALE, CARD_SMALER_SCALE)
-					card.card_slot_card_is_in = card_slot_found
-					card_slot_found.get_node("Area2D/CollisionShape2D").disabled = true
-					_battle_manager.player_cards_on_battlefield.append(card)
+				if card.card_type == "Monster" && played_monster_card_this_turn:
+					_player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
 					card_being_dragged = null
 					return
-		
+				
+				_player_hand_reference.remove_card_from_hand(card_being_dragged)
+				# Carta colocada em um slot vazio
+				card.position = card_slot_found.position
+				card_slot_found.card_in_slot = true
+				card.z_index = 1
+				is_hovering_on_card = false
+				card.scale =Vector2( CARD_SMALER_SCALE, CARD_SMALER_SCALE)
+				card.card_slot_card_is_in = card_slot_found
+				card_slot_found.get_node("Area2D/CollisionShape2D").disabled = true
+				
+				if card_being_dragged.card_type == "Monster":
+					_battle_manager.player_cards_on_battlefield.append(card)
+					played_monster_card_this_turn = true
+				else:
+					card_being_dragged.ability_script.trigger_ability(_battle_manager, card_being_dragged, _inputManager)
+				card_being_dragged = null
+
+				return
 		_player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
-		card_being_dragged = null
+		card_being_dragged = null		
 		highlight_card(card, false)
 		
 		

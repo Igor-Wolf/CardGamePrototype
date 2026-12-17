@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dywib7ujrq2kp"
-path="res://.godot/imported/asdfaf.png-13658d061cf83a34d2de2c05c1dbdb42.ctex"
+uid="uid://lr3rp6fxegvq"
+path="res://.godot/imported/Tornado.jpeg-05f4e5020c6a72aa59f3ad4b0c914427.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/CardImages/asdfaf.png"
-dest_files=["res://.godot/imported/asdfaf.png-13658d061cf83a34d2de2c05c1dbdb42.ctex"]
+source_file="res://Assets/CardImages/Tornado.jpeg"
+dest_files=["res://.godot/imported/Tornado.jpeg-05f4e5020c6a72aa59f3ad4b0c914427.ctex"]
 
 [params]
 

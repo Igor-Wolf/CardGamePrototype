@@ -5,7 +5,7 @@ class_name Deck extends Node2D
 @onready var _deck = %Deck
 
 
-var player_deck = ["Knight", "Archer", "Knight", "Demon", "Soldier", "Soldier", "Soldier"]
+var player_deck = ["Knight", "Archer", "Knight", "Demon", "Soldier", "Soldier", "Soldier", "Tornado"]
 var card_database_reference
 var drawn_card_this_turn = false
 
@@ -48,13 +48,25 @@ func draw_card():
 	var card_scene = preload(CARD_SCENE_PATH)
 	var new_card : Card= card_scene.instantiate()
 	var card_image_path = "res://Assets/CardImages/" +card_drawn_name+ ".jpeg"
-
 	new_card.get_node("Control/TextureRect").texture = load(card_image_path)
-	new_card.health = card_database_reference.CARDS[card_drawn_name][1]
-	new_card.attack = card_database_reference.CARDS[card_drawn_name][0]
-	new_card.get_node("Attack").text = str(new_card.attack)
-	new_card.get_node("Health").text = str(new_card.health)
 	new_card.card_type = card_database_reference.CARDS[card_drawn_name][2]
+	
+	if new_card.card_type == "Monster":
+		new_card.get_node("Ability").visible = false
+		new_card.health = card_database_reference.CARDS[card_drawn_name][1]
+		new_card.attack = card_database_reference.CARDS[card_drawn_name][0]
+		new_card.get_node("Attack").text = str(new_card.attack)
+		new_card.get_node("Health").text = str(new_card.health)
+	else:
+		new_card.get_node("Attack").visible = false
+		new_card.get_node("Health").visible = false
+		new_card.get_node("Ability").text = card_database_reference.CARDS[card_drawn_name][3]
+		var new_card_ability_script_path = card_database_reference.CARDS[card_drawn_name][4]
+		if new_card_ability_script_path:
+			new_card.ability_script = load(new_card_ability_script_path).new()
+
+		
+
 	_cardManager.add_child(new_card)
 	new_card.name = "Card"
 	_player_hand.add_card_to_hand(new_card, CARD_DRAW_SPEED)

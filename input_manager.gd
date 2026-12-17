@@ -12,6 +12,8 @@ const COLLISION_MASK_OPPONENT_CARD = 8
 @onready var deck_reference : Deck = %Deck
 @onready var _battle_manager = %Battlemanager
 
+var inputs_disabled = false
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -31,6 +33,8 @@ func _input(event):
 
 
 func raycast_at_cursor():
+	if inputs_disabled:
+		return
 	var space_state = get_world_2d().direct_space_state
 
 	var parameters = PhysicsPointQueryParameters2D.new()

@@ -10,6 +10,7 @@ var card_type
 var health
 var attack
 var defeated = false
+var ability_script
 
 
 # Called when the node enters the scene tree for the first time.

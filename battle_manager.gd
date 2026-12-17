@@ -249,3 +249,14 @@ func wait(wait_time) -> void:
 	await battle_timer.timeout
 	
 	
+
+func enable_end_turn_button(is_enabled):
+	if is_enabled:
+		end_turn_button.disabled = false
+		end_turn_button.visible = true
+	else:
+		end_turn_button.disabled = true
+		end_turn_button.visible = false
+
+	
+	
