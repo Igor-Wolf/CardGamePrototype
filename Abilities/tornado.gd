@@ -3,9 +3,15 @@ extends Node
 
 const TORNADO_DAMAGE = 1
 
+const ABILITY_TRIGGER_EVENT = "card_placed"
 
 
-func trigger_ability(battle_manager_reference, card_with_ability, input_manager_reference) -> void:
+
+
+func trigger_ability(battle_manager_reference, card_with_ability, input_manager_reference , trigger_event) -> void:
+	
+	if ABILITY_TRIGGER_EVENT != trigger_event:
+		return
 	input_manager_reference.inputs_disabled = true
 	battle_manager_reference.enable_end_turn_button(false)
 	

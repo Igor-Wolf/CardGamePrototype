@@ -52,7 +52,6 @@ func draw_card():
 	new_card.card_type = card_database_reference.CARDS[card_drawn_name][2]
 	
 	if new_card.card_type == "Monster":
-		new_card.get_node("Ability").visible = false
 		new_card.health = card_database_reference.CARDS[card_drawn_name][1]
 		new_card.attack = card_database_reference.CARDS[card_drawn_name][0]
 		new_card.get_node("Attack").text = str(new_card.attack)
@@ -60,10 +59,13 @@ func draw_card():
 	else:
 		new_card.get_node("Attack").visible = false
 		new_card.get_node("Health").visible = false
-		new_card.get_node("Ability").text = card_database_reference.CARDS[card_drawn_name][3]
-		var new_card_ability_script_path = card_database_reference.CARDS[card_drawn_name][4]
-		if new_card_ability_script_path:
-			new_card.ability_script = load(new_card_ability_script_path).new()
+		
+	var new_card_ability_script_path = card_database_reference.CARDS[card_drawn_name][3]
+	if new_card_ability_script_path:
+		new_card.ability_script = load(new_card_ability_script_path).new()
+		new_card.get_node("Ability").text = card_database_reference.CARDS[card_drawn_name][4]
+	else:
+		new_card.get_node("Ability").visible = false
 
 		
 

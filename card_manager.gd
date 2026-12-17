@@ -45,8 +45,7 @@ func card_clicked(card) -> void:
 		if _battle_manager.is_opponents_turn:
 			return
 			
-		if _battle_manager.player_is_attacking:
-			return
+		
 			
 		if card in _battle_manager.player_cards_that_attacked_this_turn:
 			return
@@ -111,8 +110,10 @@ func finish_drag():
 				if card_being_dragged.card_type == "Monster":
 					_battle_manager.player_cards_on_battlefield.append(card)
 					played_monster_card_this_turn = true
-				else:
-					card_being_dragged.ability_script.trigger_ability(_battle_manager, card_being_dragged, _inputManager)
+				
+				if card_being_dragged.ability_script:
+					
+					card_being_dragged.ability_script.trigger_ability(_battle_manager, card_being_dragged, _inputManager, "card_placed")
 				card_being_dragged = null
 
 				return

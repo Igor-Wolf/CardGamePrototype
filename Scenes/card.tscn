@@ -322,10 +322,8 @@ offset_bottom = -97.49999
 script = ExtResource("8_u5wvb")
 source = NodePath("RichTextLabel")
 curve_amount = -3.0
-auto_resize = null
 max_font_size = 9
 min_font_size = 1
-letter_spacing = null
 
 [node name="RichTextLabel" type="RichTextLabel" parent="RichTextTitle" unique_id=761952547]
 visible = false

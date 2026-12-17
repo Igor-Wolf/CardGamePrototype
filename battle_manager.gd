@@ -12,6 +12,7 @@ const BATTLE_POS_OFFSET = 25
 @onready var opp_hand = %EnemyHand
 @onready var player_deck = %Deck
 @onready var card_manager = %cardManager
+@onready var input_manager = %InputManager
 
 @onready var player_health_text = %PlayerHealth
 @onready var opponent_health_text = %OpponentHealth
@@ -26,7 +27,6 @@ var player_cards_that_attacked_this_turn = []
 var player_heath
 var opponent_health
 var is_opponents_turn = false
-var player_is_attacking = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -47,10 +47,18 @@ func _ready():
 
 
 
+func direct_damage(damage):
+	opponent_health = max(0, opponent_health - damage)
+	opponent_health_text.text = str(opponent_health)
+	
+
 
 func _on_end_turn_button_pressed() -> void:
 	is_opponents_turn = true
 	card_manager.unselect_selected_monster()
+	for card in player_cards_that_attacked_this_turn:
+		if card.ability_script:
+			card.ability_script.end_turn_reset()
 	player_cards_that_attacked_this_turn = []
 	opponent_turn()
 
@@ -88,9 +96,9 @@ func opponent_turn():
 	
 func attack(attacking_card, defending_card, attacker) -> void:
 	if attacker == "Player":
-		player_is_attacking = true
-		end_turn_button.disabled = false
-		end_turn_button.visible = true
+		input_manager.inputs_disabled = true
+		enable_end_turn_button(false)
+		
 		card_manager.selected_monster = null
 		player_cards_that_attacked_this_turn.append(attacking_card)
 	
@@ -128,9 +136,11 @@ func attack(attacking_card, defending_card, attacker) -> void:
 	if card_was_destroyed:
 		await wait(1.0)
 	if attacker == "Player":
-		player_is_attacking = false
-		end_turn_button.disabled = true
-		end_turn_button.visible = false
+		if attacking_card.ability_script:
+			await attacking_card.ability_script.trigger_ability(self, attacking_card, input_manager ,"after_attack")
+		input_manager.inputs_disabled = false
+		enable_end_turn_button(true)
+		
 	
 	
 func destroy_card(card, card_owner) ->void :
@@ -159,9 +169,8 @@ func direct_attack(card , attacker) -> void:
 	if attacker == "Opponent":
 		new_pos_y = 1080
 	else:
-		end_turn_button.disabled = true
-		end_turn_button.visible = false
-		player_is_attacking = true
+		input_manager.inputs_disabled = true
+		enable_end_turn_button(false)
 
 		new_pos_y = 0
 		player_cards_that_attacked_this_turn.append(card)
@@ -190,15 +199,17 @@ func direct_attack(card , attacker) -> void:
 	await wait(1)
 	
 	if attacker == "Player":
-		player_is_attacking = false
-		end_turn_button.disabled = false
-		end_turn_button.visible = true
+		if card.ability_script:
+			await card.ability_script.trigger_ability(self, card, input_manager ,"after_attack")
+		input_manager.inputs_disabled = false
+		enable_end_turn_button(true)
+		
 	
 func enemy_card_selected(defending_card):
 	var attacking_card = card_manager.selected_monster
 	if attacking_card:
 		if defending_card in opponent_cards_on_battlefield:
-			if player_is_attacking == false:
+			if input_manager.inputs_disabled == false:
 				card_manager.selected_monster = null
 				attack(attacking_card,defending_card, "Player")
 	
